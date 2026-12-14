@@ -47,8 +47,8 @@ for (const post of posts as unknown[]) {
 if (handles.size !== 1) fail('all posts must come from one X account');
 
 mkdirSync(outputDir, { recursive: true });
-writeFileSync(
-  join(outputDir, 'POSTS.json'),
-  JSON.stringify({ posts: (posts as string[]).map((p) => p.trim()) }, null, 2) + '\n',
+const cleaned = (posts as string[]).map((p) => p.trim());
+writeFileSync(join(outputDir, 'POSTS.json'), JSON.stringify({ posts: cleaned }, null, 2) + '\n');
+console.log(
+  `POSTS.json ok: ${cleaned.length} post(s) from @${[...handles][0]}, ids ${[...ids].join(', ')}`,
 );
-console.log(`POSTS.json ok: ${posts.length} post(s) from @${[...handles][0]}`);
